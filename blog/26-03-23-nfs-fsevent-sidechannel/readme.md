@@ -2,12 +2,15 @@
 slug: nfs3-event-side-channel
 tags: [vfs, nfs3]
 date: 2026-03-23
-image: ./nfs_sidechannel_write_file-light.svg
+title_meta: 'NFSv3 and FSEvents: Remote Change Events on macOS'
+description: 'NFSv3 cannot tell macOS clients about remote file changes. A side channel of synthetic writes triggers FSEvents so Finder and other apps update.'
+image: ./social-card.png
+authors: [martin-lysk]
 ---
 
 # Making NFS3 reactive
 
-Network File System (NFS) **provides** a powerful way to built a vfs on OSx, but it has a fundamental limitation when it comes to event asdasdpropagation. This article explores how event delegation works in NFS, the challenges with remote changes, and an approach to ensure proper notificatioasdn delivery to client applications using a side-channel.
+Network File System (NFS) **provides** a powerful way to build a vfs on macOS, but it has a fundamental limitation when it comes to event propagation. This article explores how event delegation works in NFS, the challenges with remote changes, and an approach to ensure proper notification delivery to client applications using a side-channel.
 
 <!-- truncate -->
 
@@ -43,7 +46,7 @@ In this scenario, the complete event chain functions correctly. When you work lo
 
 An issue arises when changes originate from outside the client's local filesystem:
 
-![FS events - client side write](./nfs_remote_change-dark.svg#gh-dark-mode-only) ![FS events - client side write](./nfs_remote_change-light.svg#gh-light-mode-only)
+![Remote change on an NFS server not reaching the client](./nfs_remote_change-dark.svg#gh-dark-mode-only) ![Remote change on an NFS server not reaching the client](./nfs_remote_change-light.svg#gh-light-mode-only)
 
 **The Breakdown**: The NFS3 protocol lacks a function to propagate changes on the server back to the client. There is no reverse notification channel, meaning the client remains unaware of changes happening remote.
 
@@ -67,7 +70,7 @@ To address this architectural limitation, below, I describe a way to use a "side
 
 The side channel inserts an additional layer into the NFS server's event processing:
 
-![FS events - client side write](./nfs_sidechannel_write_file-dark.svg#gh-dark-mode-only) ![FS events - client side write](./nfs_sidechannel_write_file-light.svg#gh-light-mode-only)
+![NFS side channel turning a remote change into an FSEvent](./nfs_sidechannel_write_file-dark.svg#gh-dark-mode-only) ![NFS side channel turning a remote change into an FSEvent](./nfs_sidechannel_write_file-light.svg#gh-light-mode-only)
 
 ### How It Works
 

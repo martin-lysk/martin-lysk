@@ -3,6 +3,8 @@
   tags: [vfs, git, sqlite]
   image: ./walkman-orange.jpg
   date: 2026-03-23
+  title_meta: 'SQLite on Git: Why Git Needs Random Access'
+  description: 'Why Git cannot read part of a file, and why random read and write access is the missing piece for running a versioned SQLite database inside a Git repo.'
   authors: [martin-lysk]
 ---
 
