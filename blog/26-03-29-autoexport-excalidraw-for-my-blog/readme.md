@@ -2,7 +2,10 @@
   slug: excalidraw-frame-export
   tags: [blog, excalidraw, vscode]
   date: 2026-03-29
+  title_meta: 'Auto-Export Excalidraw Frames to SVG in VS Code'
+  description: 'How I export Excalidraw frames as light and dark mode SVGs automatically, using a forked VS Code extension instead of nine clicks per change.'
   image: ./export.dark.exp.png
+  authors: [martin-lysk]
 ---
 
 # How I manage Images for my Blog
@@ -26,7 +29,7 @@ Just recently a new usecase evolved.
 
 3. Expressing my thoughts in my Blog. 
 
-While writing my [first article](https://blog.lysk.tech/nfs3-event-side-channel) the dependency between graphics and the text lead to a lot frustration. Fine-tuning the graphic led to an easier text. Changes in the text made me realize that some information in the graphic is not needed to grasp what should land. 
+While writing my [first article](https://blog.lysk.tech/nfs3-event-side-channel/) the dependency between graphics and the text lead to a lot frustration. Fine-tuning the graphic led to an easier text. Changes in the text made me realize that some information in the graphic is not needed to grasp what should land. 
 
 ## The Problem
 
@@ -49,7 +52,7 @@ It took me about 45 seconds.
 
 Automate it :-) . 
 
-![FS events - client side write](https://imgs.xkcd.com/comics/the_general_problem.png)<br>
+![XKCD comic: The General Problem](https://imgs.xkcd.com/comics/the_general_problem.png)<br>
 Image © <a href="https://xkcd.com/">Randall Munroe, XKCD.com</a>
 
 
@@ -237,7 +240,7 @@ Now that those images are available locally and update whenever I change a frame
 
 I am pretty happy with the result. I spent only a couple of hours including this writeup. Using the tool brings joy since it solves a real pain.
 
-I can't wait to use it extensively in the articles in the making - [SQLite on Git](https://blog.lysk.tech/sqlite-on-git-prologue).
+I can't wait to use it extensively in the articles in the making - [SQLite on Git](https://blog.lysk.tech/sqlite-on-git-prologue/).
 
 One thing I'm not sure about, though. After talking to others about this approach I could see my approach bringing value to the original Excalidraw extension itself. But I wouldn't create a pull request - since I don't own the code - or rather, I don't want to take ownership. I'm thinking to open an issue, describe the problem and the solution to serve as inspiration instead.  
 

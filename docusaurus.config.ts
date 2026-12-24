@@ -3,7 +3,7 @@ import type { Options as BlogOptions } from '@docusaurus/preset-classic/lib/them
 
 const config: Config = {
   title: 'Martin Lysk',
-  tagline: 'Personal Blog',
+  tagline: 'Notes on Git internals, SQLite, virtual filesystems and AI tooling',
   favicon: 'img/favicon.svg',
   scripts: [
     {
@@ -15,6 +15,9 @@ const config: Config = {
 
   url: 'https://blog.lysk.tech',
   baseUrl: '/',
+  // GitHub Pages redirects /post to /post/, so canonical and sitemap URLs need the
+  // slash or they point search engines at a redirect.
+  trailingSlash: true,
 
   organizationName: 'martinlysk',
   projectName: 'martin-lysk',
@@ -34,7 +37,8 @@ const config: Config = {
           blogSidebarCount: 'ALL',
           blogSidebarTitle: 'All posts',
           blogTitle: 'Blog',
-          blogDescription: 'Personal blog',
+          blogDescription:
+            'Martin Lysk writes about Git internals, running SQLite on Git, virtual filesystems, NFS and reviewing AI output in Markdown.',
           postsPerPage: 10,
           // One post per folder structure
           routeBasePath: '/',
@@ -59,6 +63,13 @@ const config: Config = {
           },
         } as BlogOptions,
         docs: false,
+        sitemap: {
+          lastmod: 'date',
+          changefreq: null,
+          priority: null,
+          // Listing pages only repeat post excerpts.
+          ignorePatterns: ['/tags/**', '/archive/**', '/authors/**'],
+        },
         theme: {
           customCss: ['./src/css/custom.css'],
         },
@@ -67,7 +78,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'img/docusaurus-social-card.jpg',
+    image: 'img/social-card.png',
     navbar: {
       title: 'Martin Lysk',
       items: [

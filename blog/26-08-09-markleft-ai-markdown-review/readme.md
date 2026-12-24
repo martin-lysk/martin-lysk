@@ -2,7 +2,9 @@
 slug: markleft-ai-markdown-review
 tags: [ai, markdown, review]
 date: 2026-08-09
-image: https://github.com/martin-lysk/martin-lysk/blob/main/blog/26-08-09-markleft-ai-markdown-review/pelican-on-a-bycicle-v2.svg?raw=true
+title_meta: 'Markleft: Review Claude Plans in Markdown'
+description: 'Markleft adds comments and suggestion mode to plain Markdown, so you can review Claude plans inline and see each change instead of a full rewrite.'
+image: ./markleft-editor.png
 authors: [martin-lysk]
 ---
 
@@ -24,7 +26,7 @@ Imagine sending a colleague a five page document. They read it and have some con
 That is absurd—this workflow has been solved for decades by comments and tracked changes in Word, or by Suggesting mode in Google Docs.
 
 <!-- markleft:block id="bbde9bf5" -->
-![pelican](./markleft-editor.png)
+![Markleft editor showing comments and suggestions in a Markdown document](./markleft-editor.png)
 
 <!-- markleft:block id="bf83a612" -->
 Want to see it in action? [spoiler](#see-it-in-action)

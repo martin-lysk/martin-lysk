@@ -2,7 +2,9 @@
   slug: sqlite-on-git-part-1
   tags: [git, zlib, sqlite]
   date: 2026-03-24
-  image: https://upload.wikimedia.org/wikipedia/commons/4/42/The_White_Rabbit_%28Tenniel%29_-_The_Nursery_Alice_%281890%29_-_BL.jpg
+  title_meta: 'How Git Stores Data: .git Folder and Loose Objects'
+  description: 'A hands-on look inside the .git folder: how Git stores loose objects, compresses them with zlib, and which zlib flag could allow random access.'
+  image: ./The_White_Rabbit.jpg
   authors: [martin-lysk]
   
 ---
